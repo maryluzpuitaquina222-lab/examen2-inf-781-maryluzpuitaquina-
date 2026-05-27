@@ -1,0 +1,36 @@
+{
+  "test_suite": "Colección de Pruebas de Seguridad - AlmaTrack S.R.L.",
+  "environment": "Local - http://127.0.0.1:8000",
+  "cases": [
+    {
+      "name": "Prueba 1: Intento de acceso anónimo a Productos",
+      "url": "/products",
+      "method": "GET",
+      "expected_status": 302,
+      "result": "Redirección automática al formulario de /login (Éxito)"
+    },
+    {
+      "name": "Prueba 2: Almacenista intenta gestionar roles",
+      "user_auth": "juan@almatrack.com",
+      "url": "/roles",
+      "method": "GET",
+      "expected_status": 403,
+      "result": "403 Forbidden - El usuario no tiene los permisos necesarios (Éxito)"
+    },
+    {
+      "name": "Prueba 3: Administrador accede a la gestión de roles",
+      "user_auth": "admin@almatrack.com",
+      "url": "/roles",
+      "method": "GET",
+      "expected_status": 200,
+      "result": "Devuelve lista JSON de roles activos en la base de datos (Éxito)"
+    },
+    {
+      "name": "Prueba 4: API - Repartidor intenta consultar productos sin Token",
+      "url": "/api/products",
+      "method": "GET",
+      "expected_status": 401,
+      "result": "Unauthenticated (Éxito)"
+    }
+  ]
+}
